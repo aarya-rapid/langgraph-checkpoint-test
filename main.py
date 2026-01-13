@@ -27,7 +27,14 @@ def main():
             if user_input.lower() in {"exit", "quit"}:
                 break
 
-            state["messages"].append(HumanMessage(content=user_input))
+            # state["messages"].append(HumanMessage(content=user_input)) # Unedited LangChain message
+
+            state = {
+                "messages": [
+                    {"role": "user", "content": user_input}
+                ]
+            }
+
 
             state = invoke_graph(graph, state, thread_id)
 
